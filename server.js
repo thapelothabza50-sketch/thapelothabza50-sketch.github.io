@@ -81,6 +81,10 @@ function createApp() {
     app.use('/api/agent', agentRoutes);
 
     app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+    app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api') || path.extname(req.path)) return next();
+        res.sendFile(path.join(__dirname, 'index.html'));
+    });
 
     // --- 404 + centralized error handler ---
     app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found.' }));
